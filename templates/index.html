@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimisation de Production Automobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <section class="cover-page">
+            <div class="cover-topline">Ecole Marocaine des Sciences de l'Ingenieur</div>
+            <div class="cover-logo-block">
+                <div class="cover-logo-mark">EMSI</div>
+                <div class="cover-logo-text">
+                    <strong>Rapport de projet</strong>
+                    <span>Recherche operationnelle et optimisation lineaire</span>
+                </div>
+            </div>
+
+            <div class="cover-title-block">
+                <p class="cover-kicker">Departement Genie Informatique / Data / Industrie</p>
+                <h1 class="cover-title">Optimisation de la production automobile par programmation lineaire</h1>
+                <p class="cover-subtitle">
+                    Modelisation, resolution avec <code>scipy.optimize.linprog</code> et interpretation des resultats
+                    dans une interface web academique avec Flask.
+                </p>
+            </div>
+
+            <div class="cover-meta-grid">
+                <div class="cover-meta-card">
+                    <span class="cover-meta-label">Etablissement</span>
+                    <strong>EMSI</strong>
+                </div>
+                <div class="cover-meta-card">
+                    <span class="cover-meta-label">Module</span>
+                    <strong>Recherche operationnelle</strong>
+                </div>
+                <div class="cover-meta-card">
+                    <span class="cover-meta-label">Annee universitaire</span>
+                    <strong>2025 - 2026</strong>
+                </div>
+                <div class="cover-meta-card">
+                    <span class="cover-meta-label">Livrable</span>
+                    <strong>Rapport + application web</strong>
+                </div>
+            </div>
+
+            <div class="cover-people-grid">
+                <article class="cover-panel">
+                    <h2>Membres du groupe</h2>
+                    <ul class="cover-list">
+                        <li>RAJRAJI MALAK</li>
+                        <li>ITOUAL ZINEB</li>
+                        <li>FADRI IYAD</li>
+                    </ul>
+                </article>
+                <article class="cover-panel">
+                    <h2>Encadrement</h2>
+                    <ul class="cover-list">
+                        <li>Encadrant : MR SAFSOUF YASSINE</li>
+                        <li>Classe : 3IIR GROUPE 1</li>
+                        <li>Date : Avril 2026</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">EMSI • Recherche operationnelle • Application Flask</p>
+                <h1>Etude academique d'un probleme d'optimisation de production automobile</h1>
+                <p class="hero-text">
+                    Cette page presente une resolution structuree de deux programmes lineaires.
+                    L'objectif est de determiner la combinaison de production qui maximise le
+                    profit tout en respectant les limites de temps, de main-d'oeuvre, de composants
+                    et de capacite industrielle.
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="metric">
+                    <span class="metric-label">Cadre</span>
+                    <strong>Projet EMSI</strong>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Solveur</span>
+                    <strong>SciPy linprog / HiGHS</strong>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Finalite</span>
+                    <strong>Maximisation du profit</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="toolbar no-print">
+            <button class="print-button" onclick="window.print()">Exporter en PDF / Imprimer</button>
+            <p class="toolbar-note">
+                Astuce : dans le navigateur, choisis <strong>Enregistrer au format PDF</strong> pour obtenir une version propre a joindre au rapport.
+            </p>
+        </section>
+
+        <section class="intro-grid">
+            <article class="info-card">
+                <h2>Problematique</h2>
+                <p>
+                    Une entreprise automobile doit repartir ses ressources limitees entre plusieurs
+                    types de vehicules. La decision porte sur les quantites a produire de maniere a
+                    obtenir le profit total maximal sans depasser les capacites disponibles.
+                </p>
+                <p>
+                    Les variables de decision representent les volumes de production de chaque type
+                    de vehicule. Les contraintes traduisent les limites physiques et organisationnelles
+                    du systeme industriel.
+                </p>
+            </article>
+            <article class="info-card accent-card">
+                <h2>Hypotheses du modele</h2>
+                <ul class="clean-list">
+                    <li>Les coefficients techniques sont connus et constants.</li>
+                    <li>Le profit unitaire de chaque vehicule est fixe.</li>
+                    <li>Les variables de decision sont continues et non negatives.</li>
+                    <li>Les ressources sont consommees de facon lineaire.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="method-grid">
+            <article class="info-card">
+                <h2>Demarche methodologique</h2>
+                <ol>
+                    <li>Identifier les variables de decision et le profit unitaire associe.</li>
+                    <li>Formuler la fonction objectif sous forme lineaire.</li>
+                    <li>Traduire chaque ressource par une contrainte d'inegalite.</li>
+                    <li>Transformer la maximisation en minimisation pour utiliser <code>linprog</code>.</li>
+                    <li>Analyser la solution optimale et les slacks des contraintes.</li>
+                </ol>
+            </article>
+            <article class="info-card math-card">
+                <h2>Transformation utilisee</h2>
+                <p>Comme <code>linprog</code> effectue une minimisation, le modele resolu est :</p>
+                <div class="math-box">Min W = -Z</div>
+                <p>Apres resolution, le profit maximal est reconstitue par :</p>
+                <div class="math-box">Z = -W</div>
+            </article>
+        </section>
+
+        {% for scenario in scenarios %}
+        <section class="scenario-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">{{ scenario.key|replace('_', ' ')|title }}</p>
+                    <h2>{{ scenario.name }}</h2>
+                    <p class="section-summary">{{ scenario.study_focus }}</p>
+                </div>
+                {% if scenario.success %}
+                <div class="profit-badge">
+                    Profit maximal
+                    <strong>{{ "%.2f"|format(scenario.max_profit) }}</strong>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if not scenario.success %}
+            <article class="info-card error-card">
+                <h3>Echec de resolution</h3>
+                <p>{{ scenario.message }}</p>
+            </article>
+            {% else %}
+            <div class="scenario-grid">
+                <article class="panel">
+                    <h3>Variables de decision</h3>
+                    <div class="definition-list">
+                        {% for symbol in scenario.variable_symbols %}
+                        <div class="definition-item">
+                            <strong>{{ symbol }}</strong>
+                            <span>Nombre de vehicules {{ scenario.variable_labels[loop.index0]|lower }} a produire</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>Fonction objectif</h3>
+                    <div class="math-box">Max Z = {{ scenario.objective_expression }}</div>
+                    <div class="math-box soft">Min W = {{ scenario.objective_min_expression }}</div>
+                    <p class="note-text">Le changement de signe permet l'utilisation directe du solveur de minimisation.</p>
+                </article>
+            </div>
+
+            <article class="panel full-width">
+                <h3>Formulation mathematique du scenario</h3>
+                <div class="equation-stack">
+                    {% for constraint in scenario.canonical_constraints %}
+                    <div class="equation-line">{{ constraint }}</div>
+                    {% endfor %}
+                    <div class="equation-line emphasis">{{ scenario.non_negativity }}</div>
+                </div>
+            </article>
+
+            <article class="panel full-width">
+                <h3>Presentation des contraintes</h3>
+                <div class="constraint-list">
+                    {% for constraint in scenario.constraints %}
+                    <div class="constraint-item">
+                        <div>
+                            <strong>{{ constraint.name }}</strong>
+                            <p>
+                                {% for coefficient in constraint.coefficients %}
+                                    {{ coefficient }}x{{ loop.index }}{% if not loop.last %} + {% endif %}
+                                {% endfor %}
+                                &le; {{ "%.2f"|format(constraint.capacity) }}
+                            </p>
+                        </div>
+                        <span class="status-pill {% if constraint.saturated %}saturated{% else %}available{% endif %}">
+                            {{ constraint.status }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <div class="scenario-grid">
+                <article class="panel">
+                    <h3>Solution optimale</h3>
+                    <div class="result-grid">
+                        {% for variable in scenario.variable_results %}
+                        <div class="result-card">
+                            <span>{{ variable.name }}</span>
+                            <strong>{{ "%.2f"|format(variable.value) }}</strong>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>Lecture economique</h3>
+                    <div class="insight-list">
+                        {% for line in scenario.interpretation_lines %}
+                        <p>{{ line }}</p>
+                        {% endfor %}
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel full-width">
+                <h3>Analyse detaillee des ressources</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Contrainte</th>
+                                <th>Utilisation</th>
+                                <th>Capacite</th>
+                                <th>Slack</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for constraint in scenario.constraints %}
+                            <tr>
+                                <td>{{ constraint.name }}</td>
+                                <td>{{ "%.2f"|format(constraint.used) }}</td>
+                                <td>{{ "%.2f"|format(constraint.capacity) }}</td>
+                                <td>{{ "%.2f"|format(constraint.slack) }}</td>
+                                <td>
+                                    <span class="table-status {% if constraint.saturated %}saturated{% else %}available{% endif %}">
+                                        {{ constraint.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <div class="scenario-grid">
+                <article class="panel">
+                    <h3>Graphique des volumes produits</h3>
+                    <div class="chart-list">
+                        {% for variable in scenario.variable_results %}
+                        {% set total = scenario.variable_results | sum(attribute='value') %}
+                        {% set width = 0 if total == 0 else (variable.value / total * 100) %}
+                        <div class="chart-row">
+                            <div class="chart-label-line">
+                                <span>{{ variable.name }}</span>
+                                <strong>{{ "%.2f"|format(variable.value) }}</strong>
+                            </div>
+                            <div class="chart-track">
+                                <div class="chart-fill production-fill" style="width: {{ "%.2f"|format(width) }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>Graphique d'utilisation des ressources</h3>
+                    <div class="chart-list">
+                        {% for constraint in scenario.constraints %}
+                        {% set usage = 0 if constraint.capacity == 0 else (constraint.used / constraint.capacity * 100) %}
+                        <div class="chart-row">
+                            <div class="chart-label-line">
+                                <span>{{ constraint.name }}</span>
+                                <strong>{{ "%.2f"|format(usage) }}%</strong>
+                            </div>
+                            <div class="chart-track">
+                                <div class="chart-fill {% if constraint.saturated %}resource-fill-hot{% else %}resource-fill-calm{% endif %}" style="width: {{ "%.2f"|format(usage) }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel full-width">
+                <h3>Conclusion academique</h3>
+                <p>
+                    Le scenario aboutit a un profit optimal de <strong>{{ "%.2f"|format(scenario.max_profit) }}</strong>.
+                    Le solveur indique : <code>{{ scenario.solver_message }}</code>.
+                    Le nombre de contraintes saturees est de <strong>{{ scenario.saturated_count }}</strong>,
+                    ce qui met en evidence les ressources les plus critiques dans la planification de production.
+                </p>
+            </article>
+            {% endif %}
+        </section>
+        {% endfor %}
+
+        <section class="comparison-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">Lecture manageriale</p>
+                    <h2>Interpretation pour la prise de decision</h2>
+                </div>
+            </div>
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Ce que le decideur peut retenir</h3>
+                    <div class="insight-list">
+                        <p>Le modele met en evidence que la meilleure decision n'est pas toujours le produit ayant simplement le profit unitaire le plus eleve.</p>
+                        <p>La solution optimale depend de l'equilibre entre le gain apporte par chaque vehicule et la quantite de ressources qu'il consomme.</p>
+                        <p>L'identification des contraintes saturees permet a l'entreprise de savoir quelles ressources doivent etre augmentees en priorite pour ameliorer la rentabilite.</p>
+                    </div>
+                </article>
+                <article class="panel">
+                    <h3>Recommandations pratiques</h3>
+                    <div class="insight-list">
+                        <p>Renforcer les ressources critiques, comme le temps d'assemblage ou la main-d'oeuvre, peut permettre d'augmenter le profit futur.</p>
+                        <p>Mettre a jour regulierement les coefficients du modele aide l'entreprise a adapter rapidement sa strategie de production.</p>
+                        <p>Le modele peut servir d'outil d'aide a la decision avant toute planification hebdomadaire ou mensuelle de la production.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="comparison-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">Analyse critique</p>
+                    <h2>Limites du modele</h2>
+                </div>
+            </div>
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Hypotheses simplificatrices</h3>
+                    <ul class="clean-list">
+                        <li>Le modele suppose que les profits unitaires restent constants.</li>
+                        <li>Les variables sont continues, alors qu'en pratique le nombre de vehicules est entier.</li>
+                        <li>Les consommations de ressources sont considerees parfaitement lineaires.</li>
+                    </ul>
+                </article>
+                <article class="panel">
+                    <h3>Extensions possibles</h3>
+                    <ul class="clean-list">
+                        <li>Ajouter des contraintes de demande du marche ou de stock.</li>
+                        <li>Prendre en compte des couts logistiques ou environnementaux.</li>
+                        <li>Etendre le modele vers une programmation lineaire en nombres entiers.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        {% if scenarios|length >= 2 and scenarios[0].success and scenarios[1].success %}
+        <section class="comparison-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">Synthese generale</p>
+                    <h2>Comparaison entre les deux scenarios</h2>
+                </div>
+            </div>
+            <article class="panel full-width">
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <span>Scenario 1</span>
+                        <strong>{{ "%.2f"|format(scenarios[0].max_profit) }}</strong>
+                        <p>Production concentree sur l'hybride avec saturation de l'assemblage et de la capacite totale.</p>
+                    </div>
+                    <div class="comparison-card highlight">
+                        <span>Scenario 2</span>
+                        <strong>{{ "%.2f"|format(scenarios[1].max_profit) }}</strong>
+                        <p>Profit plus eleve, obtenu ici par une concentration sur la production essence dans les limites du modele donne.</p>
+                    </div>
+                </div>
+                <div class="comparison-chart">
+                    <div class="chart-row">
+                        <div class="chart-label-line">
+                            <span>Profit scenario 1</span>
+                            <strong>{{ "%.2f"|format(scenarios[0].max_profit) }}</strong>
+                        </div>
+                        <div class="chart-track">
+                            <div class="chart-fill comparison-fill-one" style="width: {{ "%.2f"|format((scenarios[0].max_profit / max_profit_reference) * 100) }}%;"></div>
+                        </div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label-line">
+                            <span>Profit scenario 2</span>
+                            <strong>{{ "%.2f"|format(scenarios[1].max_profit) }}</strong>
+                        </div>
+                        <div class="chart-track">
+                            <div class="chart-fill comparison-fill-two" style="width: {{ "%.2f"|format((scenarios[1].max_profit / max_profit_reference) * 100) }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="comparison-text">
+                    Dans les donnees fournies, le deuxieme scenario genere un profit superieur car il dispose
+                    d'un volume de ressources plus important. L'analyse montre egalement que toutes les ressources
+                    deviennent limitantes dans ce cas, ce qui traduit une utilisation complete de la capacite
+                    industrielle disponible.
+                </p>
+            </article>
+        </section>
+        {% endif %}
+
+        <section class="comparison-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">Bilan final</p>
+                    <h2>Conclusion generale du projet</h2>
+                </div>
+            </div>
+            <article class="panel full-width">
+                <p class="comparison-text">
+                    Ce projet montre que la programmation lineaire, associee a Python et a SciPy, permet de
+                    transformer un probleme industriel concret en un outil d'aide a la decision rigoureux et
+                    exploitable. L'application web realisee avec Flask facilite la lecture des calculs, des
+                    contraintes et des resultats, ce qui rend l'analyse plus claire dans un contexte academique
+                    comme professionnel.
+                </p>
+            </article>
+        </section>
+    </div>
+</body>
+</html>
